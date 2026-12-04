@@ -16,7 +16,7 @@ I build editorial programs and production systems that connect technical experti
 
 **[DevRel Industry Survey](research/devrel-industry-survey/README.md)** — recurring industry research conducted in 2021, 2022, 2024 and 2026.
 
-- [2026 report — English edition](https://cheaffajane.github.io/lt02/devrel26-en-preview/)
+- [2026 report — English edition](https://cheaffajane.github.io/janegoleva/research/devrel-industry-survey/2026/)
 - [2024 report](https://devcrowd.ru/devrel24/)
 - [2022 report](https://habr.com/ru/articles/846016/)
 - [2021 report](https://habr.com/ru/articles/583300/)
