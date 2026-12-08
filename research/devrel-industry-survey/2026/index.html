@@ -1445,6 +1445,7 @@ footer{padding:40px var(--pad) 60px;font:300 14px/20px M;color:var(--g3)}
   var status=document.getElementById('analytics-consent-status');
   var closeButton=document.getElementById('analytics-close');
   var tagLoaded=false;
+  var returnFocus=null;
 
   window.dataLayer=window.dataLayer||[];
   window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
@@ -1493,13 +1494,22 @@ footer{padding:40px var(--pad) 60px;font:300 14px/20px M;color:var(--g3)}
     status.textContent=granted?'Analytics is on.':'Analytics is off.';
   }
   function showPanel(fromPreferences){
+    returnFocus=fromPreferences?document.getElementById('analytics-choices'):document.activeElement;
     var choice=readChoice();
     status.textContent=choice==='granted'?'Analytics is on.':'Analytics is off.';
     closeButton.hidden=!fromPreferences;
     panel.hidden=false;
-    document.getElementById('analytics-accept').focus();
+    document.getElementById('analytics-accept').focus({preventScroll:true});
   }
-  function hidePanel(){panel.hidden=true;document.getElementById('analytics-choices').focus();}
+  function hidePanel(){
+    var target=returnFocus;
+    if(panel.contains(document.activeElement))document.activeElement.blur();
+    panel.hidden=true;
+    returnFocus=null;
+    if(target&&target!==document.body&&target!==document.documentElement&&document.contains(target)){
+      target.focus({preventScroll:true});
+    }
+  }
   document.getElementById('analytics-accept').addEventListener('click',function(){saveChoice('granted');applyChoice('granted');hidePanel();});
   document.getElementById('analytics-reject').addEventListener('click',function(){saveChoice('denied');applyChoice('denied');hidePanel();});
   document.getElementById('analytics-close').addEventListener('click',hidePanel);
